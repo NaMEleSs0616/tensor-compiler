@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensor-compiler"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy"]
+test = ["pytest"]
+
+
+[tool.setuptools.packages.find]
+include = ["tensor_compiler*"]
+
+[tool.setuptools.package-data]
+tensor_compiler = ["runtime/*.cpp", "runtime/*.mm"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
